@@ -1,0 +1,57 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+Recent Logs
+
+</h1>
+
+<br>
+
+<div class="card table-responsive">
+
+<table class="project-table">
+
+<tr>
+
+<th>
+
+Project
+
+</th>
+
+<th>
+
+Updated At
+
+</th>
+
+</tr>
+
+{% for project in projects %}
+
+<tr>
+
+<td>
+
+{{ project.title }}
+
+</td>
+
+<td>
+
+{{ project.updated_at }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

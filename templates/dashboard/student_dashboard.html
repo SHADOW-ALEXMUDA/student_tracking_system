@@ -1,0 +1,131 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+Student Dashboard
+
+</h1>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>
+
+Projects
+
+</h3>
+
+<h2>
+
+{{ total_projects }}
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Ongoing
+
+</h3>
+
+<h2>
+
+{{ ongoing_projects }}
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Completed
+
+</h3>
+
+<h2>
+
+{{ completed_projects }}
+
+</h2>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h2>
+
+Recent Projects
+
+</h2>
+
+<br>
+
+<table class="project-table">
+
+<tr>
+
+<th>
+
+Title
+
+</th>
+
+<th>
+
+Status
+
+</th>
+
+<th>
+
+Progress
+
+</th>
+
+</tr>
+
+{% for project in latest_projects %}
+
+<tr>
+
+<td>
+
+{{ project.title }}
+
+</td>
+
+<td>
+
+{{ project.status }}
+
+</td>
+
+<td>
+
+{{ project.progress }}%
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

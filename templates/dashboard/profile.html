@@ -1,0 +1,123 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>
+
+My Profile
+
+</h2>
+
+<br>
+
+<p>
+
+<b>Username:</b>
+
+{{ current_user.username }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Email:</b>
+
+{{ current_user.email }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Role:</b>
+
+{{ current_user.role }}
+
+</p>
+
+<br>
+
+{% if student %}
+
+<p>
+
+<b>Matric Number:</b>
+
+{{ student.matric_number }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Department:</b>
+
+{{ student.department }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Faculty:</b>
+
+{{ student.faculty }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Level:</b>
+
+{{ student.level }}
+
+</p>
+
+<br>
+
+{% if student.supervisor %}
+
+<p>
+
+<b>Supervisor:</b>
+
+{{ student.supervisor.full_name }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Department:</b>
+
+{{ student.supervisor.department }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Email:</b>
+
+{{ student.supervisor.email }}
+
+</p>
+
+{% endif %}
+
+{% endif %}
+
+</div>
+
+{% endblock %}

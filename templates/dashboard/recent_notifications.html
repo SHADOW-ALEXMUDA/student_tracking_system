@@ -1,0 +1,35 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+Recent Notifications
+
+</h1>
+
+<br>
+
+{% for notification in notifications %}
+
+<div class="notification-card">
+
+<h3>
+
+{{ notification.title }}
+
+</h3>
+
+<p>
+
+{{ notification.message }}
+
+</p>
+
+</div>
+
+<br>
+
+{% endfor %}
+
+{% endblock %}

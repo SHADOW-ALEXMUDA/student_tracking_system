@@ -1,0 +1,262 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+My Projects
+
+</h1>
+
+<br>
+
+<div class="card">
+
+    <a
+    class="btn"
+    href="{{ url_for('project.create_project') }}">
+
+        Create Project
+
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <input
+    class="search-box"
+    type="text"
+    placeholder="Search project title...">
+
+    <br>
+
+    <select class="search-box">
+
+        <option>
+
+            All Categories
+
+        </option>
+
+        <option>
+
+            Software
+
+        </option>
+
+        <option>
+
+            Database
+
+        </option>
+
+        <option>
+
+            Networking
+
+        </option>
+
+        <option>
+
+            Artificial Intelligence
+
+        </option>
+
+    </select>
+
+</div>
+
+<br>
+
+<div class="card table-responsive">
+
+    <table class="project-table">
+
+        <thead>
+
+            <tr>
+
+                <th>
+
+                    Title
+
+                </th>
+
+                <th>
+
+                    Category
+
+                </th>
+
+                <th>
+
+                    Status
+
+                </th>
+
+                <th>
+
+                    Progress
+
+                </th>
+
+                <th>
+
+                    Supervisor
+
+                </th>
+
+                <th>
+
+                    Created
+
+                </th>
+
+                <th>
+
+                    Actions
+
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for project in projects %}
+
+            <tr>
+
+                <td>
+
+                    {{ project.title }}
+
+                </td>
+
+                <td>
+
+                    {{ project.category }}
+
+                </td>
+
+                <td>
+
+                    {% if project.status == "Completed" %}
+
+                    <span class="badge badge-success">
+
+                        {{ project.status }}
+
+                    </span>
+
+                    {% elif project.status == "Ongoing" %}
+
+                    <span class="badge badge-primary">
+
+                        {{ project.status }}
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge badge-danger">
+
+                        {{ project.status }}
+
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <div class="progress-container">
+
+                        <div
+                        class="progress-bar"
+                        style="width:{{ project.progress }}%;">
+
+                            {{ project.progress }}%
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+                <td>
+
+                    {{ project.supervisor_name }}
+
+                </td>
+
+                <td>
+
+                    {{ project.created_at.strftime('%d %b %Y') }}
+
+                </td>
+
+                <td>
+
+                    <a
+                    class="btn"
+                    href="{{ url_for('project.project_detail',
+                    project_id=project.id) }}">
+
+                        View
+
+                    </a>
+
+                    <a
+                    class="btn"
+                    href="{{ url_for('project.edit_project',
+                    project_id=project.id) }}">
+
+                        Edit
+
+                    </a>
+
+                    <a
+                    class="btn"
+                    href="{{ url_for('project.delete_project',
+                    project_id=project.id) }}"
+                    onclick="return confirm('Delete this project?')">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% if projects|length == 0 %}
+
+<br>
+
+<div class="card">
+
+    <h3>
+
+        No projects found.
+
+    </h3>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

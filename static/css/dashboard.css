@@ -1,0 +1,633 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#333;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+    width:100%;
+    background:#1e293b;
+    color:white;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.menu-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    right:-270px;
+    width:260px;
+    height:100%;
+    background:#1e293b;
+    transition:.3s;
+    overflow-y:auto;
+    z-index:999;
+    padding-top:70px;
+}
+
+.sidebar.active{
+    right:0;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.sidebar ul li a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+}
+
+.sidebar ul li a:hover{
+    background:#334155;
+}
+
+/* ==========================
+   CONTENT
+========================== */
+
+.content{
+    padding:20px;
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h1{
+    margin-top:10px;
+    color:#2563eb;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card h3{
+    color:#555;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn{
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:8px;
+    display:inline-block;
+    margin:5px;
+    border:none;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================
+   TABLE RESPONSIVE
+========================== */
+
+.table-responsive{
+    overflow-x:auto;
+}
+
+/* ==========================
+   PROJECT TABLE
+========================== */
+
+.project-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.project-table th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+    text-align:left;
+}
+
+.project-table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.project-table tr:hover{
+    background:#f8fafc;
+}
+
+/* ==========================
+   FORMS
+========================== */
+
+form{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#2563eb;
+}
+
+/* ==========================
+   SEARCH BOX
+========================== */
+
+.search-box{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+/* ==========================
+   FILE INPUT
+========================== */
+
+input[type=file]{
+    background:white;
+    padding:10px;
+}
+
+/* ==========================
+   PROGRESS BAR
+========================== */
+
+.progress-container{
+    width:100%;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.progress-bar{
+    height:18px;
+    background:#22c55e;
+    text-align:center;
+    color:white;
+    font-size:12px;
+}
+
+/* ==========================
+   STATUS COLORS
+========================== */
+
+.completed{
+    color:#16a34a;
+    font-weight:bold;
+}
+
+.ongoing{
+    color:#2563eb;
+    font-weight:bold;
+}
+
+.pending{
+    color:#dc2626;
+    font-weight:bold;
+}
+
+/* ==========================
+   BADGES
+========================== */
+
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+.badge-success{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.badge-primary{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.badge-danger{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .content{
+        padding:15px;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+
+/* ==========================
+   STATISTICS
+========================== */
+
+.statistics-card{
+    margin-top:20px;
+}
+
+.statistics-number{
+    font-size:40px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+/* ==========================
+   REPORTS
+========================== */
+
+.report-section{
+    margin-top:20px;
+}
+
+.report-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* ==========================
+   ACTIVITY HISTORY
+========================== */
+
+.activity-row{
+    background:white;
+}
+
+.activity-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* ==========================
+   ANNOUNCEMENTS
+========================== */
+
+.announcement-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.announcement-card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+/* ==========================
+   NOTIFICATIONS
+========================== */
+
+.notification-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.notification-panel{
+    margin-top:20px;
+}
+
+/* ==========================
+   ANALYTICS
+========================== */
+
+.analytics-box{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.analytics-section{
+    margin-top:20px;
+}
+
+.analytics-dashboard{
+    margin-top:20px;
+}
+
+/* ==========================
+   CHARTS
+========================== */
+
+.chart-card{
+    margin-top:20px;
+}
+
+/* ==========================
+   SUMMARY
+========================== */
+
+.summary-card{
+    margin-top:20px;
+}
+
+/* ==========================
+   FILTERS
+========================== */
+
+.filter-box{
+    margin-bottom:20px;
+}
+
+/* ==========================
+   WIDGETS
+========================== */
+
+.widget-card{
+    margin-top:20px;
+}
+
+.widget-box{
+    margin-top:20px;
+}
+
+/* ==========================
+   LOGS
+========================== */
+
+.logs-box{
+    margin-top:20px;
+}
+
+/* ==========================
+   UTILITIES
+========================== */
+
+.utilities-section{
+    margin-top:20px;
+}
+
+  /* ==========================
+   SETTINGS
+========================== */
+
+.settings-card{
+    margin-top:20px;
+}
+
+/* ==========================
+   EXPORT CENTER
+========================== */
+
+.export-card{
+    margin-top:20px;
+}
+
+/* ==========================
+   SYSTEM HEALTH
+========================== */
+
+.health-card{
+    margin-top:20px;
+}
+
+/* ==========================
+   ADMIN TOOLS
+========================== */
+
+.admin-tools{
+    margin-top:20px;
+}
+
+/* ==========================
+   BATCH 21
+========================== */
+
+.widget-card{
+    margin-top:20px;
+}
+
+.analytics-dashboard{
+    margin-top:20px;
+}
+
+.report-section{
+    margin-top:20px;
+}
+
+.notification-panel{
+    margin-top:20px;
+}
+
+/* ==========================
+   BATCH 22
+========================== */
+
+.widget-box{
+    margin-top:20px;
+}
+
+.logs-box{
+    margin-top:20px;
+}
+
+.utilities-section{
+    margin-top:20px;
+}
+
+/* ==========================
+   DASHBOARD COMPONENTS
+========================== */
+
+.chart-box{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.stats-card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.activity-history{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+/* ==========================
+   LINKS
+========================== */
+
+a{
+    text-decoration:none;
+}
+
+/* ==========================
+   HEADINGS
+========================== */
+
+h1{
+    margin-bottom:20px;
+    color:#1e293b;
+}
+
+h2{
+    color:#334155;
+}
+
+h3{
+    color:#475569;
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#e5e7eb;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#94a3b8;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#64748b;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:#64748b;
+    padding:20px;
+}
+
+/* ==========================
+   FINAL VERSION
+========================== */
+
+.hidden{
+    display:none;
+}
+
+.show{
+    display:block;
+}
+}

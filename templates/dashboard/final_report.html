@@ -1,0 +1,45 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+Final Report
+
+</h1>
+
+<br>
+
+<div class="card table-responsive">
+
+<table class="project-table">
+
+<tr>
+
+<th>Title</th>
+
+<th>Status</th>
+
+<th>Progress</th>
+
+</tr>
+
+{% for project in projects %}
+
+<tr>
+
+<td>{{ project.title }}</td>
+
+<td>{{ project.status }}</td>
+
+<td>{{ project.progress }}%</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

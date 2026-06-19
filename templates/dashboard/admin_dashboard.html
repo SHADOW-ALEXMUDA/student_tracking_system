@@ -1,0 +1,439 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+Admin Dashboard
+
+</h1>
+
+<br>
+
+<div class="cards">
+
+    <div class="card">
+
+        <h3>
+
+            Total Users
+
+        </h3>
+
+        <h1>
+
+            {{ total_users }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Total Students
+
+        </h3>
+
+        <h1>
+
+            {{ total_students }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Total Supervisors
+
+        </h3>
+
+        <h1>
+
+            {{ total_supervisors }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Total Projects
+
+        </h3>
+
+        <h1>
+
+            {{ total_projects }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Completed Projects
+
+        </h3>
+
+        <h1>
+
+            {{ completed_projects }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Ongoing Projects
+
+        </h3>
+
+        <h1>
+
+            {{ ongoing_projects }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Pending Projects
+
+        </h3>
+
+        <h1>
+
+            {{ pending_projects }}
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Notifications
+
+        </h3>
+
+        <h1>
+
+            {{ total_notifications }}
+
+        </h1>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>
+
+        Admin Controls
+
+    </h2>
+
+    <br>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.manage_users') }}">
+
+        Manage Users
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.assign_supervisor') }}">
+
+        Assign Supervisors
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.statistics') }}">
+
+        Statistics
+
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>
+
+        Reports and Analytics
+
+    </h2>
+
+    <br>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.reports') }}">
+
+        Reports
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.activity_history') }}">
+
+        Activity History
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.announcements') }}">
+
+        Announcements
+
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>
+
+        System Tools
+
+    </h2>
+
+    <br>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.system_summary') }}">
+
+        System Summary
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.charts') }}">
+
+        Charts
+
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>
+
+        Advanced Tools
+
+    </h2>
+
+    <br>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.final_report') }}">
+
+        Final Report
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.recent_notifications') }}">
+
+        Notifications
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.analytics_dashboard') }}">
+
+        Analytics
+
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>
+
+        System Administration
+
+    </h2>
+
+    <br>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.settings') }}">
+
+        Settings
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.export_data') }}">
+
+        Export Center
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.system_health') }}">
+
+        System Health
+
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>
+
+        Utilities
+
+    </h2>
+
+    <br>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.recent_logs') }}">
+
+        Recent Logs
+
+    </a>
+
+    <a
+    class="btn"
+    href="{{ url_for('admin.widgets') }}">
+
+        Widgets
+
+    </a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>
+
+        Recent Activities
+
+    </h2>
+
+    <br>
+
+    <div class="table-responsive">
+
+        <table class="project-table">
+
+            <tr>
+
+                <th>
+
+                    Project
+
+                </th>
+
+                <th>
+
+                    Status
+
+                </th>
+
+                <th>
+
+                    Progress
+
+                </th>
+
+                <th>
+
+                    Category
+
+                </th>
+
+            </tr>
+
+            {% for project in latest_projects %}
+
+            <tr>
+
+                <td>
+
+                    {{ project.title }}
+
+                </td>
+
+                <td>
+
+                    {{ project.status }}
+
+                </td>
+
+                <td>
+
+                    {{ project.progress }}%
+
+                </td>
+
+                <td>
+
+                    {{ project.category }}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>
+
+Edit Project
+
+</h2>
+
+<br>
+
+<form method="POST">
+
+<div class="form-group">
+
+<label>
+
+Title
+
+</label>
+
+<input
+type="text"
+name="title"
+value="{{ project.title }}"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+
+Description
+
+</label>
+
+<textarea
+name="description"
+rows="6"
+required>{{ project.description }}</textarea>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+
+Status
+
+</label>
+
+<select name="status">
+
+<option>Pending</option>
+
+<option>Approved</option>
+
+<option>Ongoing</option>
+
+<option>Suspended</option>
+
+<option>Completed</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+
+Milestone
+
+</label>
+
+<select name="milestone">
+
+<option>Proposal</option>
+
+<option>Literature Review</option>
+
+<option>Chapter 1</option>
+
+<option>Chapter 2</option>
+
+<option>Chapter 3</option>
+
+<option>Final Report</option>
+
+<option>Completed</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+
+Supervisor Name
+
+</label>
+
+<input
+type="text"
+name="supervisor_name"
+value="{{ project.supervisor_name }}">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+
+Comments
+
+</label>
+
+<textarea
+name="comments"
+rows="6">{{ project.comments }}</textarea>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+
+Progress (%)
+
+</label>
+
+<input
+type="number"
+name="progress"
+min="0"
+max="100"
+value="{{ project.progress }}">
+
+</div>
+
+
+<button
+class="btn"
+type="submit">
+
+Update Project
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

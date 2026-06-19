@@ -1,0 +1,131 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+Project Details
+
+</h1>
+
+<br>
+
+<div class="card">
+
+<p>
+
+<b>Title:</b>
+
+{{ project.title }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Description:</b>
+
+{{ project.description }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Status:</b>
+
+{{ project.status }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Progress:</b>
+
+{{ project.progress }}%
+
+</p>
+
+<br>
+
+<div class="progress-bar">
+
+<div
+class="progress-fill"
+style="width:{{ project.progress }}%;">
+</div>
+
+</div>
+
+<br>
+
+<p>
+
+<b>Category:</b>
+
+{{ project.category }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Milestone:</b>
+
+{{ project.milestone }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Supervisor:</b>
+
+{{ project.supervisor_name }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Comments:</b>
+
+{{ project.comments }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Activity Log:</b>
+
+{{ project.activity_log }}
+
+</p>
+
+<br>
+
+{% if project.file_name %}
+
+<a
+class="btn"
+href="{{ url_for('project.download_file',
+filename=project.file_name) }}">
+
+Download File
+
+</a>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

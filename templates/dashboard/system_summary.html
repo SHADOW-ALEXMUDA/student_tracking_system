@@ -1,0 +1,57 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+System Summary
+
+</h1>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total Users</h3>
+
+<h1>{{ users }}</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Total Students</h3>
+
+<h1>{{ students }}</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Total Supervisors</h3>
+
+<h1>{{ supervisors }}</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Total Projects</h3>
+
+<h1>{{ projects }}</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Notifications</h3>
+
+<h1>{{ notifications }}</h1>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h1>
+
+Supervisor Dashboard
+
+</h1>
+
+<br>
+
+<div class="card table-responsive">
+
+<table class="project-table">
+
+<tr>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Department</th>
+
+<th>Phone</th>
+
+<th>Office</th>
+
+</tr>
+
+{% for supervisor in supervisors %}
+
+<tr>
+
+<td>
+
+{{ supervisor.full_name }}
+
+</td>
+
+<td>
+
+{{ supervisor.email }}
+
+</td>
+
+<td>
+
+{{ supervisor.department }}
+
+</td>
+
+<td>
+
+{{ supervisor.phone }}
+
+</td>
+
+<td>
+
+{{ supervisor.office }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
